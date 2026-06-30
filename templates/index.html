@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AQM Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Air Quality</h1>
+        <form method="post">
+            <input type="text" name="city" placeholder="Enter city name">
+            <button type="submit">Check AQM</button>
+        </form>
+        {% if aqi_info %}
+            <div class="aqi-result">
+                <p>AQM for {{ city }}: {{ aqi_info }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
